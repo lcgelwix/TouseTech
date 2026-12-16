@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo, Inter } from 'next/font/google';
 import './global.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display' });
 
 export const metadata: Metadata = {
   title: 'TouseTech — Modern Websites. Real Results.',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${archivo.variable}`}>
       <body>{children}</body>
     </html>
   );

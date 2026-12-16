@@ -1,16 +1,9 @@
+// Two mirrored halves around x=32, so the mark is always centered in its box.
 export default function Logo() {
   return (
-    <svg
-      viewBox="0 0 60 48"
-      width="50"
-      height="40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="TouseTech logo"
-      role="img"
-    >
-      <path d="M0.5 6L8.5 0.5H34.5V40.5L26.5 46.5V12.5H10.5L0.5 6.5Z" fill="white" />
-      <path d="M40.5 0.5H58.5L50.5 6.5H42.5V40.5L34.5 46.5V12.5Z" fill="#007BFF" />
+    <svg viewBox="0 0 64 48" width="40" height="30" aria-hidden="true">
+      <path d="M0 0H31V48L21 41V11H11Z" fill="#fff" />
+      <path d="M64 0H33V48L43 41V11H53Z" fill="#007bff" />
     </svg>
   );
 }

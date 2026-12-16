@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
   padding: 108px 1.5rem 4rem;
-  background: #08080f;
+  background: #0a1020;
 }
 
 .container {
@@ -44,7 +44,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: #111118;
+  background: #101a33;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
   padding: 1.25rem 1.5rem;
@@ -54,14 +54,14 @@
 }
 
 .infoCard:hover {
-  border-color: #2563eb;
+  border-color: #0069db;
 }
 
 .infoIcon {
   flex-shrink: 0;
   width: 2.5rem;
   height: 2.5rem;
-  background: #2563eb;
+  background: #0069db;
   border-radius: 0.6rem;
   display: flex;
   align-items: center;
@@ -79,7 +79,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2563eb;
+  color: #0069db;
   margin: 0 0 0.2rem;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .formCard {
-  background: #111118;
+  background: #101a33;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1.25rem;
   padding: 2rem;
@@ -170,12 +170,12 @@
 
 .field input:focus,
 .field textarea:focus {
-  border-color: #2563eb;
+  border-color: #0069db;
 }
 
 .submit {
   align-self: flex-end;
-  background: #2563eb;
+  background: #0069db;
   border: none;
   border-radius: 0.65rem;
   color: #ffffff;
@@ -189,7 +189,7 @@
 }
 
 .submit:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #0059bb;
   transform: translateY(-1px);
 }
 
@@ -214,7 +214,7 @@
   flex-shrink: 0;
   width: 1.6rem;
   height: 1.6rem;
-  color: #2563eb;
+  color: #0069db;
 }
 
 .successBox p { margin: 0; }
