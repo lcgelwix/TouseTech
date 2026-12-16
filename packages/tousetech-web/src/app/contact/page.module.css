@@ -37,7 +37,9 @@
 }
 
 @media (max-width: 500px) {
-  .infoGrid { grid-template-columns: 1fr; }
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .infoCard {
@@ -117,7 +119,9 @@
 }
 
 @media (max-width: 500px) {
-  .row { grid-template-columns: 1fr; }
+  .row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .field {
@@ -185,7 +189,9 @@
   font-weight: 700;
   letter-spacing: 0.07em;
   padding: 0.75rem 2rem;
-  transition: background 180ms ease, transform 150ms ease;
+  transition:
+    background 180ms ease,
+    transform 150ms ease;
 }
 
 .submit:hover:not(:disabled) {
@@ -217,7 +223,9 @@
   color: #0069db;
 }
 
-.successBox p { margin: 0; }
+.successBox p {
+  margin: 0;
+}
 
 .errorMsg {
   color: #f87171;

@@ -7,7 +7,11 @@ import s from './harbor.module.css';
 const menu: Record<string, [string, string, string][]> = {
   'To start': [
     ['Clam chowder', 'Local clams, cream, smoked bacon, oyster crackers', '12'],
-    ['Peel-and-eat shrimp', 'Half pound, chilled, lemon and cocktail sauce', '16'],
+    [
+      'Peel-and-eat shrimp',
+      'Half pound, chilled, lemon and cocktail sauce',
+      '16',
+    ],
     ['Grilled sourdough', 'Seaweed butter, sea salt', '7'],
     ['Little gem salad', 'Radish, herbs, buttermilk dressing', '11'],
   ],
@@ -41,27 +45,56 @@ export default function Harbor() {
 
   useEffect(() => {
     const d = new Date();
-    const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 10);
     setToday(iso);
     setDate(iso);
   }, []);
 
-  const niceDate = date && new Date(`${date}T12:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const niceDate =
+    date &&
+    new Date(`${date}T12:00`).toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+    });
 
   return (
     <div className={s.site}>
       <header className={s.header}>
-        <nav className={s.nav}><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
-        <a href="#top" className={s.logo}>Harbor Grill</a>
-        <a href="#reserve" className={s.btn}>Reserve</a>
+        <nav className={s.nav}>
+          <a href="#menu">Menu</a>
+          <a href="#visit">Visit</a>
+        </nav>
+        <a href="#top" className={s.logo}>
+          Harbor Grill
+        </a>
+        <a href="#reserve" className={s.btn}>
+          Reserve
+        </a>
       </header>
 
       <section id="top" className={s.hero}>
-        <div className={s.heroPic}><Image src="/demos/harbor-hero.webp" alt="Tables on a covered deck beside the water at sunset" fill priority sizes="100vw" className={s.cover} /></div>
+        <div className={s.heroPic}>
+          <Image
+            src="/demos/harbor-hero.webp"
+            alt="Tables on a covered deck beside the water at sunset"
+            fill
+            priority
+            sizes="100vw"
+            className={s.cover}
+          />
+        </div>
         <div className={s.heroCard}>
           <h1>Dinner with the tide coming in</h1>
-          <p>Seafood off the grill and a table on the deck. Open every day from 11 to 10.</p>
-          <a href="#reserve" className={s.btn}>Reserve a table</a>
+          <p>
+            Seafood off the grill and a table on the deck. Open every day from
+            11 to 10.
+          </p>
+          <a href="#reserve" className={s.btn}>
+            Reserve a table
+          </a>
         </div>
       </section>
 
@@ -69,21 +102,57 @@ export default function Harbor() {
         <div className={s.menuList}>
           <h2>The menu</h2>
           <div className={s.tabs}>
-            {Object.keys(menu).map((m) => <button key={m} aria-pressed={tab === m} onClick={() => setTab(m)}>{m}</button>)}
+            {Object.keys(menu).map((m) => (
+              <button
+                key={m}
+                aria-pressed={tab === m}
+                onClick={() => setTab(m)}
+              >
+                {m}
+              </button>
+            ))}
           </div>
           <ul>
             {menu[tab].map(([name, desc, price]) => (
               <li key={name}>
-                <div className={s.dish}><h3>{name}</h3><span aria-hidden="true" /><b>${price}</b></div>
+                <div className={s.dish}>
+                  <h3>{name}</h3>
+                  <span aria-hidden="true" />
+                  <b>${price}</b>
+                </div>
                 <p>{desc}</p>
               </li>
             ))}
           </ul>
         </div>
         <div className={s.pics}>
-          <div><Image src="/demos/harbor-salmon.webp" alt="Grilled salmon with greens" fill sizes="(max-width: 860px) 100vw, 45vw" className={s.cover} /></div>
-          <div><Image src="/demos/harbor-fish.webp" alt="Battered fish with fries" fill sizes="(max-width: 860px) 50vw, 22vw" className={s.cover} /></div>
-          <div><Image src="/demos/harbor-shrimp.webp" alt="Bowl of shrimp" fill sizes="(max-width: 860px) 50vw, 22vw" className={s.cover} /></div>
+          <div>
+            <Image
+              src="/demos/harbor-salmon.webp"
+              alt="Grilled salmon with greens"
+              fill
+              sizes="(max-width: 860px) 100vw, 45vw"
+              className={s.cover}
+            />
+          </div>
+          <div>
+            <Image
+              src="/demos/harbor-fish.webp"
+              alt="Battered fish with fries"
+              fill
+              sizes="(max-width: 860px) 50vw, 22vw"
+              className={s.cover}
+            />
+          </div>
+          <div>
+            <Image
+              src="/demos/harbor-shrimp.webp"
+              alt="Bowl of shrimp"
+              fill
+              sizes="(max-width: 860px) 50vw, 22vw"
+              className={s.cover}
+            />
+          </div>
         </div>
       </section>
 
@@ -91,52 +160,126 @@ export default function Harbor() {
         <div className={s.reserveInner}>
           <div>
             <h2>Save a table</h2>
-            <p>Pick a night and we&apos;ll hold it for 15 minutes past your time. Parties over 8, please call.</p>
+            <p>
+              Pick a night and we&apos;ll hold it for 15 minutes past your time.
+              Parties over 8, please call.
+            </p>
           </div>
           {done ? (
             <div className={s.ticket} role="status">
               <h3>Table for {party}</h3>
-              <p>{niceDate}, {time} PM</p>
-              <p className={s.small}>This is a sample, so no table was booked. On a real site the restaurant gets this right away.</p>
-              <button className={s.link} onClick={() => setDone(false)}>Change it</button>
+              <p>
+                {niceDate}, {time} PM
+              </p>
+              <p className={s.small}>
+                This is a sample, so no table was booked. On a real site the
+                restaurant gets this right away.
+              </p>
+              <button className={s.link} onClick={() => setDone(false)}>
+                Change it
+              </button>
             </div>
           ) : (
-            <form className={s.form} onSubmit={(e) => { e.preventDefault(); if (time) setDone(true); }}>
+            <form
+              className={s.form}
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (time) setDone(true);
+              }}
+            >
               <div className={s.two}>
                 <div>
                   <span className={s.label}>Guests</span>
                   <div className={s.stepper}>
-                    <button type="button" aria-label="Fewer guests" disabled={party === 1} onClick={() => setParty(party - 1)}>−</button>
+                    <button
+                      type="button"
+                      aria-label="Fewer guests"
+                      disabled={party === 1}
+                      onClick={() => setParty(party - 1)}
+                    >
+                      −
+                    </button>
                     <output>{party}</output>
-                    <button type="button" aria-label="More guests" disabled={party === 8} onClick={() => setParty(party + 1)}>+</button>
+                    <button
+                      type="button"
+                      aria-label="More guests"
+                      disabled={party === 8}
+                      onClick={() => setParty(party + 1)}
+                    >
+                      +
+                    </button>
                   </div>
                 </div>
-                <label><span className={s.label}>Date</span><input type="date" required min={today} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+                <label>
+                  <span className={s.label}>Date</span>
+                  <input
+                    type="date"
+                    required
+                    min={today}
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                  />
+                </label>
               </div>
               <span className={s.label}>Time (PM)</span>
               <div className={s.times}>
-                {times.map((t) => <button type="button" key={t} disabled={taken.includes(t)} aria-pressed={time === t} onClick={() => setTime(t)}>{t}</button>)}
+                {times.map((t) => (
+                  <button
+                    type="button"
+                    key={t}
+                    disabled={taken.includes(t)}
+                    aria-pressed={time === t}
+                    onClick={() => setTime(t)}
+                  >
+                    {t}
+                  </button>
+                ))}
               </div>
-              <button className={s.btn} disabled={!time}>{time ? `Reserve for ${party} at ${time}` : 'Pick a time'}</button>
+              <button className={s.btn} disabled={!time}>
+                {time ? `Reserve for ${party} at ${time}` : 'Pick a time'}
+              </button>
             </form>
           )}
         </div>
       </section>
 
       <section id="visit" className={s.visit}>
-        <div className={s.visitPic}><Image src="/demos/harbor-table.webp" alt="Plates and wine glasses on a dinner table" fill sizes="(max-width: 860px) 100vw, 55vw" className={s.cover} /></div>
+        <div className={s.visitPic}>
+          <Image
+            src="/demos/harbor-table.webp"
+            alt="Plates and wine glasses on a dinner table"
+            fill
+            sizes="(max-width: 860px) 100vw, 55vw"
+            className={s.cover}
+          />
+        </div>
         <div>
           <h2>Come find us</h2>
           <dl>
-            <div><dt>Where</dt><dd>12 Pier Road, Harbor Bay</dd></div>
-            <div><dt>Hours</dt><dd>Every day, 11 AM to 10 PM</dd></div>
-            <div><dt>Parking</dt><dd>Free behind the boathouse</dd></div>
-            <div><dt>Phone</dt><dd>(555) 010-0187</dd></div>
+            <div>
+              <dt>Where</dt>
+              <dd>12 Pier Road, Harbor Bay</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>Every day, 11 AM to 10 PM</dd>
+            </div>
+            <div>
+              <dt>Parking</dt>
+              <dd>Free behind the boathouse</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>(555) 010-0187</dd>
+            </div>
           </dl>
         </div>
       </section>
 
-      <footer className={s.footer}><span className={s.logo}>Harbor Grill</span><p>Walk-ins are always welcome at the bar.</p></footer>
+      <footer className={s.footer}>
+        <span className={s.logo}>Harbor Grill</span>
+        <p>Walk-ins are always welcome at the bar.</p>
+      </footer>
     </div>
   );
 }

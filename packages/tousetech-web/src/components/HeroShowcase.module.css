@@ -1,26 +1,132 @@
-.wrap { min-width: 0; }
-.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; color: #c3cee2; font-size: 0.95rem; }
-.picker span { margin-right: 0.25rem; }
-.picker button { font: inherit; font-weight: 600; color: #fff; background: transparent; border: 1px solid #4a5a7c; border-radius: 8px; padding: 0.45rem 0.95rem; cursor: pointer; transition: background 160ms, border-color 160ms; }
-.picker button:hover { border-color: #fff; }
-.picker button[aria-pressed='true'] { background: #fff; color: #0a1020; border-color: #fff; }
+.wrap {
+  min-width: 0;
+}
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  color: #c3cee2;
+  font-size: 0.95rem;
+}
+.picker span {
+  margin-right: 0.25rem;
+}
+.picker button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #4a5a7c;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  transition:
+    background 160ms,
+    border-color 160ms;
+}
+.picker button:hover {
+  border-color: #fff;
+}
+.picker button[aria-pressed='true'] {
+  background: #fff;
+  color: #0a1020;
+  border-color: #fff;
+}
 
-.stage { position: relative; display: block; padding: 0 0 2.5rem; }
-.browser { border-radius: 12px; overflow: hidden; background: #1d2740; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); }
-.bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; color: #c3cee2; font-size: 0.8rem; }
-.bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a5a7c; }
-.bar span { margin-left: 10px; }
-.screen { position: relative; aspect-ratio: 16 / 10.5; background: #0f1830; }
-.screen img, .phoneScreen img { object-fit: cover; object-position: top; opacity: 0; transition: opacity 600ms ease; }
-.screen img.on, .phoneScreen img.on { opacity: 1; }
+.stage {
+  position: relative;
+  display: block;
+  padding: 0 0 2.5rem;
+}
+.browser {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1d2740;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  color: #c3cee2;
+  font-size: 0.8rem;
+}
+.bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4a5a7c;
+}
+.bar span {
+  margin-left: 10px;
+}
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  background: #0f1830;
+}
+.screen img,
+.phoneScreen img {
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.screen img.on,
+.phoneScreen img.on {
+  opacity: 1;
+}
 
-.phone { position: absolute; right: -18px; bottom: 0; width: 24%; min-width: 108px; padding: 6px; border-radius: 22px; background: #060a15; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
-.phoneScreen { position: relative; aspect-ratio: 9 / 18.5; border-radius: 17px; overflow: hidden; background: #0f1830; }
-.open { position: absolute; left: 0; bottom: 0; font-weight: 600; font-size: 0.95rem; }
-.stage:hover .open { text-decoration: underline; text-underline-offset: 4px; }
+.phone {
+  position: absolute;
+  right: -18px;
+  bottom: 0;
+  width: 24%;
+  min-width: 108px;
+  padding: 6px;
+  border-radius: 22px;
+  background: #060a15;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.phoneScreen {
+  position: relative;
+  aspect-ratio: 9 / 18.5;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #0f1830;
+}
+.open {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.stage:hover .open {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .screen img.on, .phoneScreen img.on { animation: browse 7s cubic-bezier(0.6, 0, 0.3, 1) 1.2s both; }
+  .screen img.on,
+  .phoneScreen img.on {
+    animation: browse 7s cubic-bezier(0.6, 0, 0.3, 1) 1.2s both;
+  }
 }
-@keyframes browse { from { object-position: 50% 0; } to { object-position: 50% 42%; } }
-@media (max-width: 1080px) { .phone { right: 0; } }
+@keyframes browse {
+  from {
+    object-position: 50% 0;
+  }
+  to {
+    object-position: 50% 42%;
+  }
+}
+@media (max-width: 1080px) {
+  .phone {
+    right: 0;
+  }
+}

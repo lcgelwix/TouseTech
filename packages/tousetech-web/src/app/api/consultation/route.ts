@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { escapeHtml } from '../../../lib/escape-html';
 
 export async function POST(req: NextRequest) {
   const { name, business, email, phone, message } = await req.json();
 
   if (!name || !email) {
-    return NextResponse.json({ error: 'Name and email are required.' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Name and email are required.' },
+      { status: 400 },
+    );
   }
 
   const transporter = nodemailer.createTransport({
@@ -25,13 +29,13 @@ export async function POST(req: NextRequest) {
     subject: `[TouseTech] Free Consultation Request — ${name}${business ? ` (${business})` : ''}`,
     html: `
       <h2>New Free Consultation Request</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Business:</strong> ${business || 'Not provided'}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+      <p><strong>Business:</strong> ${escapeHtml(business || 'Not provided')}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
       <hr />
       <p><strong>Message:</strong></p>
-      <p>${message ? message.replace(/\n/g, '<br />') : 'No message provided.'}</p>
+      <p>${message ? escapeHtml(message).replace(/\n/g, '<br />') : 'No message provided.'}</p>
     `,
   });
 

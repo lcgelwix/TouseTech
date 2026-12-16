@@ -9,11 +9,29 @@
   color: #fff;
   font-size: 0.85rem;
 }
-.note { margin: 0; color: #b3bdd1; text-align: center; }
-.back, .cta { white-space: nowrap; font-weight: 600; }
-.back:hover { text-decoration: underline; }
-.cta { background: #0069db; padding: 0.4rem 0.9rem; border-radius: 6px; }
-.cta:hover { background: #0059bb; }
+.note {
+  margin: 0;
+  color: #b3bdd1;
+  text-align: center;
+}
+.back,
+.cta {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.cta {
+  background: #0069db;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+}
+.cta:hover {
+  background: #0059bb;
+}
 @media (max-width: 760px) {
-  .note { display: none; }
+  .note {
+    display: none;
+  }
 }
