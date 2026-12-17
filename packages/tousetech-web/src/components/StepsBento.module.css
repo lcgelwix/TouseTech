@@ -3,19 +3,37 @@
   margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 .tile {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  min-height: 340px;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: 24px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--white);
   color: var(--navy);
+  box-shadow: var(--shadow);
+  transition: transform 300ms var(--ease);
+}
+.visual {
+  position: relative;
+  flex: 1;
+  min-height: 230px;
+  display: grid;
+  align-items: center;
+  padding: 1.25rem;
+  background: var(--mist);
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.photo img {
+  transition: transform 700ms var(--ease);
+}
+.text {
+  padding: 1.5rem clamp(1.4rem, 3vw, 2rem) 1.9rem;
 }
 .tile h2,
 .tile h3 {
@@ -23,106 +41,72 @@
   font-family: var(--font-display), sans-serif;
   font-stretch: 112%;
   font-weight: 800;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 .tile h2 span,
 .tile h3 span {
-  color: var(--blue);
-  margin-right: 0.35rem;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4rem;
+  font-size: 0.75em;
+  vertical-align: 0.12em;
+  color: var(--navy);
+  background: var(--accent);
+  border-radius: 50%;
 }
 .tile.tile p {
   margin: 0.6rem 0 0;
-  max-width: 34rem;
+  max-width: 36rem;
   color: var(--on-white);
-}
-.tile:nth-child(3) {
-  background: var(--blue);
-  color: var(--white);
-}
-.tile.tile:nth-child(3) p,
-.tile:nth-child(3) h2 span,
-.tile:nth-child(3) h3 span {
-  color: var(--white);
-}
-.visual {
-  flex: 1;
-  display: grid;
-  align-items: center;
-}
-.checks,
-.report {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-weight: 600;
-}
-.checks li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0;
-}
-.checks svg {
-  color: var(--blue);
-}
-.report li {
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--line-white);
-}
-.report li::after {
-  content: '';
-  display: block;
-  height: 8px;
-  margin-top: 0.5rem;
-  border-radius: 4px;
-  background: var(--blue);
-  transform-origin: left;
-  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.report li:nth-child(1)::after {
-  transform: scaleX(0.45);
-}
-.report li:nth-child(2)::after {
-  transform: scaleX(0.7);
-}
-.report li:nth-child(3)::after {
-  transform: scaleX(0.3);
 }
 .versions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(0.5rem, 1.5vw, 1rem);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
 }
-.versions svg {
-  display: block;
-  width: 100%;
+.versions div {
+  position: relative;
   aspect-ratio: 4 / 5;
-  max-height: 230px;
+  overflow: hidden;
   border-radius: 12px;
-  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: var(--shadow);
+  transition: transform 400ms var(--ease);
 }
-.radar {
-  width: 100%;
-  max-height: 220px;
+.versions span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.6rem 0.6rem 0.6rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+  line-height: 1.1;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(5 8 18 / 0.75));
 }
-.radar circle {
-  transform-origin: 200px 150px;
-  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+.tile:nth-child(4) .visual {
+  padding: clamp(1rem, 3vw, 2rem);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tile:hover .versions svg:nth-child(1) {
+  .tile:hover {
+    transform: translateY(-6px);
+  }
+  .tile:hover .photo img {
+    transform: scale(1.05);
+  }
+  .tile:hover .versions div:nth-child(1) {
     transform: translateY(-6px) rotate(-2deg);
   }
-  .tile:hover .versions svg:nth-child(3) {
+  .tile:hover .versions div:nth-child(4) {
     transform: translateY(-6px) rotate(2deg);
   }
-  .tile:hover .radar > circle:not(:last-child) {
-    transform: scale(1.07);
-  }
-  .tile:hover .report li::after {
-    transform: scaleX(0.85);
+}
+@media (min-width: 560px) {
+  .versions {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 @media (min-width: 800px) {
@@ -131,10 +115,12 @@
   }
   .tile {
     grid-column: span 2;
-    min-height: 430px;
   }
   .tile:nth-child(2),
-  .tile:nth-child(3) {
+  .tile:nth-child(4) {
     grid-column: span 3;
+  }
+  .visual {
+    min-height: 300px;
   }
 }

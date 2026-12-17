@@ -12,12 +12,11 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL('https://tousetech.com'),
   title: {
-    default:
-      'TouseTech | AI-powered ads for local businesses in Wilmington, NC',
+    default: 'TouseTech | AI-powered ads for local businesses',
     template: '%s | TouseTech',
   },
   description:
-    'TouseTech makes and runs Facebook and Instagram ads for med spas, home services and dental clinics in Wilmington, NC.',
+    'TouseTech makes and runs Facebook and Instagram ads for med spas and home services.',
 };
 
 export default function RootLayout({

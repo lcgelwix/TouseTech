@@ -59,7 +59,7 @@ export default function AuditForm() {
           id="goal"
           name="goal"
           rows={3}
-          placeholder="New consults, roof inspections, new patients..."
+          placeholder="More consults, roof inspections, tune-ups..."
           required
         />
       </div>

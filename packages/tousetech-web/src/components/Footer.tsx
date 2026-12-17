@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { business } from '../lib/business';
 import Logo from './Logo';
+import { navLinks } from '../lib/nav';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -12,21 +13,18 @@ export default function Footer() {
             <Logo />
             <span>TouseTech</span>
           </div>
-          <p>Facebook and Instagram ads for local businesses.</p>
-          <p>{business.location}</p>
+          <p>AI-powered Facebook and Instagram ads for local businesses.</p>
         </div>
         <nav aria-label="Footer">
-          <Link href="/med-spas">Med Spas</Link>
-          <Link href="/home-services">Home Services</Link>
-          <Link href="/dental">Dental &amp; Clinics</Link>
-          <Link href="/how-it-works">How it works</Link>
-          <Link href="/sample-ads">Sample ads</Link>
-          <Link href="/sample-websites">Sample websites</Link>
+          {navLinks.map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
         <nav aria-label="Contact">
           <Link href="/contact">Contact</Link>
           <a href={`mailto:${business.email}`}>{business.email}</a>
-          <a href={business.phoneHref}>{business.phone}</a>
           <a
             href="https://instagram.com/tousetech"
             target="_blank"
@@ -49,6 +47,7 @@ export default function Footer() {
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/refunds">Refunds and cancellation</Link>
+          <Link href="/sample-websites">Sample websites</Link>
         </nav>
       </div>
     </footer>

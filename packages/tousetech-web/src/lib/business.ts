@@ -1,12 +1,14 @@
-// Shown in the footer, contact page and legal pages. Change it once, here.
+// Contact details and business name, used everywhere on the site.
+// To switch to a domain email or a local number, change them here only.
 export const business = {
   name: 'TouseTech',
-  // Change this to the registered name if the business becomes an LLC.
-  legalName: 'TouseTech, operated by Liam Gelwix, Wilmington, NC',
-  location: 'Wilmington, NC',
+  founder: 'Liam',
+  // Used in the legal footer, privacy policy and terms.
+  // Change to the registered name if the business becomes an LLC.
+  legalName: 'TouseTech, operated by Liam Gelwix, NC',
   email: 'hello.tousetech@gmail.com',
+  // Not shown on the site right now. Kept here for when you want it back.
   phone: '(734) 635-7055',
-  phoneHref: 'tel:+17346357055',
 };
 
 export const legalUpdated = 'December 17, 2026';

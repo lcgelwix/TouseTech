@@ -1,13 +1,26 @@
-/* Three colors: navy, white and the logo's blue. The rest are mixes of them. */
+/* Navy, white and one warm accent. The logo keeps its own blue. */
 :root {
   --navy: #0a1020;
+  --navy-2: #121b33;
   --white: #ffffff;
+  --mist: #f2f4f8;
+  /* Warm accent for highlights and calls to action. Navy text on it. */
+  --accent: #ff8a3d;
+  --accent-hover: #ff9f5e;
+  --accent-soft: #ffe3cf;
+  --accent-ink: #c2520a;
   --blue: #0070e8;
-  --blue-deep: color-mix(in srgb, var(--blue) 82%, var(--navy));
-  --on-navy: color-mix(in srgb, var(--white) 74%, var(--navy));
-  --on-white: color-mix(in srgb, var(--navy) 74%, var(--white));
-  --line-navy: color-mix(in srgb, var(--white) 18%, var(--navy));
-  --line-white: color-mix(in srgb, var(--navy) 14%, var(--white));
+  --on-navy: color-mix(in srgb, var(--white) 88%, var(--navy));
+  --on-white: color-mix(in srgb, var(--navy) 80%, var(--white));
+  --line-navy: color-mix(in srgb, var(--white) 16%, var(--navy));
+  --line-white: color-mix(in srgb, var(--navy) 12%, var(--white));
+  --radius: 24px;
+  --radius-sm: 16px;
+  --shadow:
+    0 1px 2px rgb(10 16 32 / 0.06), 0 12px 32px -12px rgb(10 16 32 / 0.18);
+  --shadow-lg:
+    0 2px 4px rgb(10 16 32 / 0.06), 0 28px 60px -20px rgb(10 16 32 / 0.3);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
 }
 
@@ -59,7 +72,7 @@ a {
   /* White then blue, so it shows on every background. */
   outline: 3px solid var(--white);
   outline-offset: 0;
-  box-shadow: 0 0 0 6px var(--blue);
+  box-shadow: 0 0 0 6px var(--navy);
 }
 
 html.lenis {

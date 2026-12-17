@@ -24,16 +24,6 @@ export default function ContactPage() {
                 <a href={`mailto:${business.email}`}>{business.email}</a>
               </dd>
             </div>
-            <div>
-              <dt>Phone</dt>
-              <dd>
-                <a href={business.phoneHref}>{business.phone}</a>
-              </dd>
-            </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>{business.location}</dd>
-            </div>
           </dl>
         </div>
         <ContactForm />

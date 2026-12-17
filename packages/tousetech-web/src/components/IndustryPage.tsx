@@ -1,32 +1,58 @@
 import Link from 'next/link';
 import type { Industry } from '../lib/industries';
 import AdMockup from './AdMockup';
+import AuditButton from './AuditButton';
 import AuditCta from './AuditCta';
+import Photo from './Photo';
 import styles from '../app/(site)/site.module.css';
 
 export default function IndustryPage({ industry }: { industry: Industry }) {
   return (
     <>
-      <section className={styles.pageHead}>
-        <div className={styles.container}>
-          <h1>{industry.headline}</h1>
-          <p className={styles.lead}>{industry.lead}</p>
+      <section className={`${styles.pageHead} ${styles.photoHead}`}>
+        <div className={`${styles.container} ${styles.split}`}>
+          <div>
+            <h1>{industry.headline}</h1>
+            <p className={styles.lead}>{industry.lead}</p>
+            <AuditButton />
+          </div>
+          <div className={styles.headPhoto}>
+            <Photo
+              name={industry.heroPhoto}
+              sizes="(max-width: 800px) 92vw, 600px"
+              priority
+            />
+          </div>
         </div>
       </section>
 
       <section className={`${styles.section} ${styles.light}`}>
         <div className={`${styles.container} ${styles.split}`}>
-          <h2 data-reveal>{industry.problemTitle}</h2>
-          <p className={styles.problem}>{industry.problem}</p>
+          <div className={styles.storyPhoto} data-reveal>
+            <Photo
+              name={industry.storyPhoto}
+              sizes="(max-width: 800px) 92vw, 560px"
+            />
+          </div>
+          <div>
+            <h2 data-reveal>{industry.problemTitle}</h2>
+            <p className={styles.problem}>{industry.problem}</p>
+          </div>
         </div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.mistBg}`}>
         <div className={styles.container}>
-          <h2 data-reveal>{industry.offersTitle}</h2>
+          <h2 data-reveal>What we would advertise</h2>
           <ul className={styles.offers}>
             {industry.offers.map((o) => (
-              <li key={o.title} data-reveal>
+              <li key={o.title} className={styles.card}>
+                <div className={styles.offerPhoto}>
+                  <Photo
+                    name={o.photo}
+                    sizes="(max-width: 620px) 92vw, 320px"
+                  />
+                </div>
                 <h3>{o.title}</h3>
                 <p>{o.desc}</p>
               </li>
@@ -40,11 +66,15 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
 
       <section className={`${styles.section} ${styles.light}`}>
         <div className={styles.container}>
-          <h2 data-reveal>{industry.adsTitle}</h2>
-          <p className={styles.intro}>{industry.adsNote}</p>
-          <div className={styles.ads}>
+          <h2 data-reveal>Sample ad concepts</h2>
+          <div
+            className={styles.ads}
+            tabIndex={0}
+            role="region"
+            aria-label="Sample ads"
+          >
             {industry.ads.map((ad) => (
-              <div key={ad.id} data-reveal>
+              <div key={ad.id} className={styles.adItem}>
                 <AdMockup ad={ad} />
               </div>
             ))}

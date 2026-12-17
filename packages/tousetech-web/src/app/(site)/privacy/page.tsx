@@ -32,8 +32,8 @@ export default function Privacy() {
         </li>
       </ul>
       <p>
-        Please don&apos;t send health information about yourself or your
-        patients through this site. We don&apos;t need it.
+        Please don&apos;t send health information about yourself or your clients
+        through this site. We don&apos;t need it.
       </p>
 
       <h2>How we use it</h2>

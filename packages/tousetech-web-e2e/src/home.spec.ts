@@ -8,24 +8,32 @@ test('home page shows the offer and links to every industry', async ({
   await expect(page.locator('h1')).toHaveText(
     'AI-powered ads that bring local businesses customers.',
   );
-  for (const path of ['/med-spas', '/home-services', '/dental']) {
+  for (const path of ['/med-spas', '/home-services']) {
     await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
+  }
+  await expect(page.locator('a[href="/dental"]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'About' })).toHaveCount(0);
+  for (const name of ['Why TouseTech']) {
+    await expect(
+      page.getByRole('heading', { name, exact: true }),
+    ).toBeVisible();
   }
   // Stays hidden until there are real client numbers to show.
   await expect(page.getByRole('heading', { name: 'Results' })).toHaveCount(0);
 });
 
-test('sample ads page shows all seven concepts', async ({ page }) => {
+test('sample ads page shows five concepts per industry', async ({ page }) => {
   await page.goto('/sample-ads');
   await expect(page.locator('h1')).toHaveText('Sample ad concepts');
-  const ads = page.locator('figure');
-  await expect(ads).toHaveCount(7);
-  await expect(ads.getByText('Sample concept')).toHaveCount(7);
+  const ads = page.locator('main article');
+  await expect(ads).toHaveCount(10);
+  await expect(ads.getByText('Concept', { exact: true })).toHaveCount(10);
+  await expect(ads.getByText('Sponsored', { exact: true })).toHaveCount(10);
   await expect(ads.filter({ hasText: 'Lumière Aesthetics' })).toHaveCount(5);
   await expect(ads.filter({ hasText: 'Northfield Heating & Air' })).toHaveCount(
-    1,
+    3,
   );
-  await expect(ads.filter({ hasText: 'Summit Ridge Roofing' })).toHaveCount(1);
+  await expect(ads.filter({ hasText: 'Summit Ridge Roofing' })).toHaveCount(2);
 });
 
 test('pages load without overflowing a phone screen', async ({ page }) => {
@@ -35,7 +43,6 @@ test('pages load without overflowing a phone screen', async ({ page }) => {
     '/',
     '/med-spas',
     '/home-services',
-    '/dental',
     '/how-it-works',
     '/sample-ads',
     '/free-audit',
@@ -51,6 +58,50 @@ test('pages load without overflowing a phone screen', async ({ page }) => {
       .locator('html')
       .evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(extra, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test('old dental page sends visitors home', async ({ page }) => {
+  await page.goto('/dental');
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('phone menu covers the page and has the audit button', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+  await menu.evaluate((el) =>
+    Promise.all(el.getAnimations().map((a) => a.finished)),
+  );
+  const box = (await menu.boundingBox())!;
+  expect([box.x, box.y, box.width, box.height].map(Math.round)).toEqual([
+    0, 0, 390, 844,
+  ]);
+  await expect(menu.getByRole('link')).toHaveText([
+    /TouseTech/i,
+    'Med Spas',
+    'Home Services',
+    'How it works',
+    'Sample ads',
+    'FAQ',
+    'Book a free ad audit',
+  ]);
+  await menu.getByRole('link', { name: 'Sample ads' }).click();
+  await expect(page).toHaveURL(/sample-ads/);
+  await expect(menu).toBeHidden();
+});
+
+test('the phone number is not shown anywhere', async ({ page }) => {
+  for (const path of ['/', '/contact', '/privacy', '/terms', '/refunds']) {
+    await page.goto(path);
+    await expect(page.locator('a[href^="tel:"], a[href^="sms:"]')).toHaveCount(
+      0,
+    );
+    await expect(page.locator('body')).not.toContainText('635-7055');
   }
 });
 
@@ -102,7 +153,6 @@ test('every page passes an accessibility scan', async ({ page }) => {
     '/',
     '/med-spas',
     '/home-services',
-    '/dental',
     '/how-it-works',
     '/sample-ads',
     '/free-audit',
@@ -127,7 +177,7 @@ test('hero animation can be paused and is off for reduced motion', async ({
   await page.goto('/', { waitUntil: 'networkidle' });
   const states = () =>
     page
-      .locator('[data-paused]')
+      .getByRole('img', { name: 'Phone scrolling through sample ad concepts' })
       .evaluate((el) =>
         el.getAnimations({ subtree: true }).map((a) => a.playState),
       );
@@ -153,27 +203,28 @@ test('content below the fold appears on scroll', async ({ page }) => {
 test('ads in the same row line up at every width', async ({ page }) => {
   test.slow();
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['/dental', '/sample-ads']) {
+  for (const path of ['/med-spas', '/sample-ads']) {
+    await page.goto(path);
     for (const width of [360, 600, 800, 900, 1100, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(path);
+      await page.waitForTimeout(100);
       const problems = await page.locator('main').evaluate((main) => {
-        const ads = [...main.querySelectorAll('figure')].map((el) => {
+        // Each phone in the grid holds one ad.
+        const items = main.querySelectorAll('[class*="adItem"]');
+        const ads = [...items].map((el) => {
           const box = el.getBoundingClientRect();
-          const name = el.querySelector('b')!;
-          const range = document.createRange();
-          range.selectNodeContents(name);
+          const media = el.querySelector('img')!.getBoundingClientRect();
           return {
-            brand: name.textContent,
+            brand: el.querySelector('article')!.getAttribute('aria-label'),
             top: box.top,
             bottom: box.bottom,
-            picture: el.querySelector('svg')!.getBoundingClientRect().top,
-            nameFits: range.getBoundingClientRect().right <= box.right - 4,
+            picture: media.top,
+            fits: box.width > 0 && media.width <= box.width + 1,
           };
         });
         return ads.filter(
           (ad, i) =>
-            !ad.nameFits ||
+            !ad.fits ||
             ads.some(
               (other, n) =>
                 n !== i &&

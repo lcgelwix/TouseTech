@@ -1,67 +1,88 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
+import { navLinks } from '../lib/nav';
 import styles from './Navbar.module.css';
 
-const links = [
-  { href: '/med-spas', label: 'Med Spas' },
-  { href: '/home-services', label: 'Home Services' },
-  { href: '/dental', label: 'Dental' },
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/sample-ads', label: 'Sample ads' },
-];
-
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const menu = useRef<HTMLDialogElement>(null);
+  const close = () => menu.current?.close();
+
+  // The menu is for small screens only; close it if the window grows.
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 941px)');
+    const onChange = () => wide.matches && close();
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, []);
 
   return (
-    <nav
-      className={styles.nav}
-      aria-label="Main"
-      onKeyDown={(e) => e.key === 'Escape' && close()}
-    >
-      <Link href="/" className={styles.brand} onClick={close}>
-        <Logo />
-        <span>TouseTech</span>
-      </Link>
+    <>
+      <nav className={styles.nav} aria-label="Main">
+        <Link href="/" className={styles.brand}>
+          <Logo />
+          <span>TouseTech</span>
+        </Link>
+        <ul className={styles.links}>
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href}>{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/free-audit" className={styles.ctaBtn}>
+          Free ad audit
+        </Link>
+        <button
+          type="button"
+          className={styles.menuBtn}
+          onClick={() => menu.current?.showModal()}
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </nav>
 
-      <ul className={`${styles.links} ${open ? styles.open : ''}`}>
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} onClick={close}>
-              {l.label}
-            </Link>
-          </li>
-        ))}
-        <li className={styles.menuOnly}>
-          <Link href="/contact" onClick={close}>
-            Contact
-          </Link>
-        </li>
-        <li className={styles.menuOnly}>
-          <Link href="/free-audit" onClick={close}>
-            Free ad audit
-          </Link>
-        </li>
-      </ul>
-
-      <Link href="/free-audit" className={styles.ctaBtn}>
-        Free ad audit
-      </Link>
-
-      <button
-        className={styles.hamburger}
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Toggle menu"
-        aria-expanded={open}
+      <dialog
+        ref={menu}
+        className={styles.menu}
+        aria-label="Menu"
+        data-lenis-prevent
       >
-        <span className={`${styles.bar} ${open ? styles.barTop : ''}`} />
-        <span className={`${styles.bar} ${open ? styles.barMid : ''}`} />
-        <span className={`${styles.bar} ${open ? styles.barBot : ''}`} />
-      </button>
-    </nav>
+        <div className={styles.menuTop}>
+          <Link href="/" className={styles.brand} onClick={close}>
+            <Logo />
+            <span>TouseTech</span>
+          </Link>
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={close}
+            aria-label="Close menu"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <ul className={styles.menuLinks}>
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} onClick={close}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/free-audit" className={styles.menuCta} onClick={close}>
+          Book a free ad audit
+        </Link>
+      </dialog>
+    </>
   );
 }

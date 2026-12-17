@@ -22,19 +22,24 @@ export default function SampleAds() {
         <div className={styles.container}>
           <h1>Sample ad concepts</h1>
           <p className={styles.lead}>
-            The businesses and offers here are made up. We designed these ads to
-            show our style, and they are not client work or medical advice.
+            Concepts for med spas and home services, shown the way people see
+            them in the feed.
           </p>
         </div>
       </section>
-      <section className={`${styles.section} ${styles.light}`}>
+      <section className={`${styles.section} ${styles.mistBg}`}>
         <div className={styles.container}>
           {groups.map((g) => (
             <div key={g.title} className={styles.adGroup}>
               <h2>{g.title}</h2>
-              <div className={styles.ads}>
+              <div
+                className={styles.ads}
+                tabIndex={0}
+                role="region"
+                aria-label={`${g.title} sample ads`}
+              >
                 {g.ads.map((ad) => (
-                  <div key={ad.id} data-reveal>
+                  <div key={ad.id} className={styles.adItem} data-reveal>
                     <AdMockup ad={ad} />
                   </div>
                 ))}

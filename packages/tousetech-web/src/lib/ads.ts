@@ -1,35 +1,20 @@
-import type { ArtName } from '../components/AdArt';
+import type { PhotoName } from './photos';
 
 export type Ad = {
   id: string;
   brand: string;
-  /** Profile picture stand-in. */
-  initials: string;
-  brandColor: string;
+  /** Small profile picture beside the brand name. */
+  logo: PhotoName;
   headline: string;
   caption: string;
   cta: string;
-  /** Drawn background, used until `image` is set. */
-  art: ArtName;
-  /** Text color on top of the visual. */
-  ink: string;
+  photo: PhotoName;
   headlineAt: 'top' | 'bottom';
-  font: 'spa' | 'trade';
-  /**
-   * To use a real picture, put a square file in public/ads and set e.g.
-   * image: { src: '/ads/first-visit.webp', alt: 'Treatment room' }
-   */
-  image?: { src: string; alt: string };
 };
 
-const spa = {
-  brand: 'Lumière Aesthetics',
-  initials: 'LA',
-  brandColor: '#2c6e73',
-  font: 'spa',
-} as const;
+const spa = { brand: 'Lumière Aesthetics', logo: 'spaLogo' } as const;
 
-// Every business here is made up. These are concepts, not client work.
+// Concept ads for made-up businesses, shown with a "Concept" badge.
 export const medSpaAds: Ad[] = [
   {
     ...spa,
@@ -38,9 +23,8 @@ export const medSpaAds: Ad[] = [
     caption:
       'Natural results from licensed injectors. New clients save $50 this month.',
     cta: 'Book Consult',
-    art: 'contour',
-    ink: '#4a2620',
-    headlineAt: 'top',
+    photo: 'firstVisit',
+    headlineAt: 'bottom',
   },
   {
     ...spa,
@@ -49,19 +33,16 @@ export const medSpaAds: Ad[] = [
     caption:
       "Subtle, quick, and done in 15 minutes. See if it's right for you.",
     cta: 'Learn More',
-    art: 'lips',
-    ink: '#5c1220',
+    photo: 'lips',
     headlineAt: 'top',
   },
   {
     ...spa,
     id: 'summer-skin',
     headline: 'Summer skin starts now.',
-    caption:
-      'Laser hair removal packages for Wilmington. Fewer razors, more beach days.',
+    caption: 'Laser hair removal packages. Fewer razors, more beach days.',
     cta: 'Get Pricing',
-    art: 'beach',
-    ink: '#4b1a10',
+    photo: 'beach',
     headlineAt: 'top',
   },
   {
@@ -70,8 +51,7 @@ export const medSpaAds: Ad[] = [
     headline: 'The 30-minute glow-up.',
     caption: 'Hydrating facial for clear, refreshed skin with zero downtime.',
     cta: 'Book Now',
-    art: 'water',
-    ink: '#0b3540',
+    photo: 'facial',
     headlineAt: 'bottom',
   },
   {
@@ -81,39 +61,63 @@ export const medSpaAds: Ad[] = [
     caption:
       'Free consults with our nurse injector. Ask anything, no pressure.',
     cta: 'Book Free Consult',
-    art: 'portrait',
-    ink: '#26371f',
-    headlineAt: 'top',
+    photo: 'injector',
+    headlineAt: 'bottom',
   },
 ];
 
+const hvac = { brand: 'Northfield Heating & Air', logo: 'hvacLogo' } as const;
+const roof = { brand: 'Summit Ridge Roofing', logo: 'roofLogo' } as const;
+
 export const homeServiceAds: Ad[] = [
   {
+    ...hvac,
     id: 'ac-tune-up',
-    brand: 'Northfield Heating & Air',
-    initials: 'NH',
-    brandColor: '#0c2f66',
     headline: 'AC acting up before summer?',
-    caption:
-      '$89 tune-up for Wilmington homes. Catch problems before they get expensive.',
+    caption: '$89 tune-up. Catch problems before they get expensive.',
     cta: 'Book Tune-Up',
-    art: 'airflow',
-    ink: '#ffffff',
+    photo: 'acRepair',
     headlineAt: 'bottom',
-    font: 'trade',
   },
   {
+    ...roof,
     id: 'storm-season',
-    brand: 'Summit Ridge Roofing',
-    initials: 'SR',
-    brandColor: '#8a3a26',
     headline: 'Storm season is coming.',
     caption:
       'Free roof inspection with photos of everything we find. No pressure.',
     cta: 'Get Free Inspection',
-    art: 'roof',
-    ink: '#ffffff',
+    photo: 'storm',
+    headlineAt: 'bottom',
+  },
+  {
+    ...hvac,
+    id: 'furnace-check',
+    headline: 'Is your furnace ready for the first cold night?',
+    caption:
+      'Furnace safety check before winter. Pick a time that works for you.',
+    cta: 'Book Check',
+    photo: 'snowHouse',
     headlineAt: 'top',
-    font: 'trade',
+  },
+  {
+    ...roof,
+    id: 'gutters',
+    headline: 'Clogged gutters can lead to roof leaks.',
+    caption: 'Gutter cleaning and a quick roof check in one visit.',
+    cta: 'Book Cleaning',
+    photo: 'gutters',
+    headlineAt: 'bottom',
+  },
+  {
+    ...hvac,
+    id: 'ac-replacement',
+    headline: 'Is your AC over 10 years old?',
+    caption: 'Free written replacement quote. No pressure, no surprise fees.',
+    cta: 'Get Free Quote',
+    photo: 'acUnit',
+    headlineAt: 'top',
   },
 ];
+
+/** Alternates the two industries so the hero feed shows both evenly. */
+export const allAds = medSpaAds.flatMap((ad, i) => [ad, homeServiceAds[i]]);
