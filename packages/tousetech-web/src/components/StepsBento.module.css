@@ -85,7 +85,11 @@
   font-size: clamp(0.7rem, 1.3vw, 0.85rem);
   line-height: 1.1;
   color: #fff;
-  background: linear-gradient(transparent, rgb(5 8 18 / 0.75));
+  background: linear-gradient(
+    transparent,
+    rgb(5 8 18 / 0.6) 35%,
+    rgb(5 8 18 / 0.9)
+  );
 }
 .tile:nth-child(4) .visual {
   padding: clamp(1rem, 3vw, 2rem);

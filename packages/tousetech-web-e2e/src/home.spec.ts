@@ -12,8 +12,7 @@ test('home page shows the offer and links to every industry', async ({
     await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
   }
   await expect(page.locator('a[href="/dental"]')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'About' })).toHaveCount(0);
-  for (const name of ['Why TouseTech']) {
+  for (const name of ['Why TouseTech', 'About']) {
     await expect(
       page.getByRole('heading', { name, exact: true }),
     ).toBeVisible();

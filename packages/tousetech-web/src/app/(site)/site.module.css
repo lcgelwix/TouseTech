@@ -4,13 +4,13 @@
 .section,
 .pageHead,
 .hero {
-  padding: clamp(6rem, 12vw, 11rem) var(--gutter);
+  padding: clamp(4.5rem, 8vw, 7.5rem) var(--gutter);
 }
 .section {
   scroll-margin-top: 68px;
 }
 .pageHead {
-  padding-top: calc(68px + clamp(3rem, 7vw, 6rem));
+  padding-top: calc(68px + clamp(2.5rem, 5vw, 4.5rem));
 }
 .container {
   max-width: 1320px;
@@ -147,14 +147,15 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: calc(68px + clamp(2.5rem, 6vw, 5rem));
+  padding-top: calc(68px + 2rem);
+  padding-bottom: 3rem;
   background:
     radial-gradient(60% 50% at 85% 40%, rgb(255 138 61 / 0.12), transparent),
     var(--navy);
 }
 .heroInner {
   display: grid;
-  gap: 3.5rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
@@ -360,6 +361,52 @@
   text-underline-offset: 3px;
 }
 
+/* ── ABOUT ── */
+.about {
+  display: grid;
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  align-items: center;
+}
+.portrait {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: var(--shadow-lg);
+}
+.portraitPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  color: var(--white);
+  background:
+    radial-gradient(80% 60% at 70% 20%, rgb(255 138 61 / 0.35), transparent),
+    var(--navy);
+}
+.portraitPlaceholder span {
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 115%;
+  font-weight: 800;
+  font-size: 5rem;
+  letter-spacing: -0.04em;
+}
+.portraitPlaceholder small {
+  font-size: 0.95rem;
+  color: var(--on-navy);
+}
+.section .aboutText {
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.45;
+  color: var(--navy);
+  max-width: 34rem;
+}
+
 /* ── FAQ ── */
 .faqs details {
   border-bottom: 1px solid var(--line-navy);
@@ -541,7 +588,8 @@
   }
 }
 @media (min-width: 800px) {
-  .split {
+  .split,
+  .about {
     grid-template-columns: 1fr 1.1fr;
   }
   .container.split h1 {
@@ -554,7 +602,8 @@
     grid-template-columns: 1fr 1fr;
   }
   .heroInner {
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
   }
   .hero h1 {
     font-size: clamp(3rem, 5.6vw, 5.75rem);
@@ -571,11 +620,14 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
-@media (min-width: 800px) and (min-height: 700px) {
+/* The hero fills the first screen, with the phone as tall as fits. */
+@media (min-width: 800px) {
   .hero {
     display: flex;
     align-items: center;
-    min-height: min(100svh, 980px);
+    min-height: 100svh;
+    padding-top: calc(68px + 1.5rem);
+    padding-bottom: 1.5rem;
   }
   .heroInner {
     width: 100%;

@@ -1,4 +1,3 @@
-import { business } from '../lib/business';
 import styles from '../app/(site)/site.module.css';
 
 export default function WhyUs() {
@@ -13,13 +12,7 @@ export default function WhyUs() {
     },
     {
       title: 'Fast replies from a real person',
-      body: (
-        <>
-          No ticket queue and no bots. Email{' '}
-          <a href={`mailto:${business.email}`}>{business.email}</a> and a real
-          person gets back to you fast.
-        </>
-      ),
+      body: 'Text or email and a real person replies fast. No ticket queue and no bots.',
     },
     {
       title: 'More ads, more tests',

@@ -1,7 +1,13 @@
 .wrap {
   position: relative;
-  width: min(100%, 340px);
+  width: min(100%, 380px);
   margin: 0 auto;
+}
+/* Beside the headline: as tall as the screen allows, up to 460px wide. */
+@media (min-width: 800px) {
+  .wrap {
+    width: min(100%, 460px, calc((100svh - 68px - 3rem) / 2.14));
+  }
 }
 .glow {
   position: absolute;

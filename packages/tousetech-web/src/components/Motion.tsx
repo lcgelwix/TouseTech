@@ -38,17 +38,18 @@ export default function Motion() {
         .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
       const ctx = gsap.context(() => {
         if (below.length === 0) return;
-        gsap.set(below, { opacity: 0, y: 32 });
+        gsap.set(below, { opacity: 0, y: 20 });
         ScrollTrigger.batch(below, {
-          start: 'top 90%',
+          // As soon as a tenth of it is on screen.
+          start: '10% bottom',
           once: true,
           onEnter: (els) =>
             gsap.to(els, {
               opacity: 1,
               y: 0,
-              duration: 0.8,
+              duration: 0.4,
               ease: 'power3.out',
-              stagger: 0.08,
+              stagger: 0.05,
               clearProps: 'opacity,transform',
             }),
         });

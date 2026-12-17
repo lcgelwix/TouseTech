@@ -7,6 +7,9 @@ export const business = {
   // Change to the registered name if the business becomes an LLC.
   legalName: 'TouseTech, operated by Liam Gelwix, NC',
   email: 'hello.tousetech@gmail.com',
+  // Your photo for the About section, e.g. '/photos/liam.webp'. Until it is
+  // set, the section shows a placeholder.
+  founderPhoto: null as string | null,
   // Not shown on the site right now. Kept here for when you want it back.
   phone: '(734) 635-7055',
 };

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import About from '../../components/About';
 import AdMockup from '../../components/AdMockup';
 import AuditButton from '../../components/AuditButton';
 import AuditCta from '../../components/AuditCta';
@@ -112,6 +113,7 @@ export default function Home() {
         </div>
       </section>
 
+      <About />
       <AuditCta />
     </>
   );

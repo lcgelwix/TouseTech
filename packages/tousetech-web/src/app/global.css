@@ -11,7 +11,8 @@
   --accent-ink: #c2520a;
   --blue: #0070e8;
   --on-navy: color-mix(in srgb, var(--white) 88%, var(--navy));
-  --on-white: color-mix(in srgb, var(--navy) 80%, var(--white));
+  /* Body text on white and light gray: about 11:1 contrast. */
+  --on-white: #2b3346;
   --line-navy: color-mix(in srgb, var(--white) 16%, var(--navy));
   --line-white: color-mix(in srgb, var(--navy) 12%, var(--white));
   --radius: 24px;
