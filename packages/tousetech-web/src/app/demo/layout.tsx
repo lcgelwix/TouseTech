@@ -13,14 +13,14 @@ export default function DemoLayout({
   return (
     <>
       <div className={styles.bar} data-demo-bar>
-        <Link href="/#work" className={styles.back}>
+        <Link href="/sample-websites" className={styles.back}>
           ← <span>Back to </span>TouseTech
         </Link>
         <p className={styles.note}>
           Sample site for a made-up business. Click around, nothing is sent.
         </p>
         <Link href="/contact" className={styles.cta}>
-          Get a site like this
+          Contact us
         </Link>
       </div>
       {children}

@@ -179,6 +179,10 @@
   font-size: 2.2rem;
   margin-bottom: 0.4rem;
 }
+/* Room for two lines, so the three titles line up. */
+.classCard p {
+  min-height: 2lh;
+}
 
 .headRow {
   display: flex;

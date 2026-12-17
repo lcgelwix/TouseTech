@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  padding: 0 var(--gutter);
   height: 68px;
   background: rgba(10, 16, 32, 0.88);
   backdrop-filter: blur(18px);
@@ -29,14 +29,18 @@
 
 .links {
   display: flex;
-  gap: 2.2rem;
+  gap: 1.9rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.menuOnly {
+  display: none;
+}
+
 .links a {
-  color: #c3cee2;
+  color: var(--on-navy);
   font-size: 0.95rem;
   font-weight: 500;
   transition: color 180ms ease;
@@ -47,12 +51,12 @@
 }
 
 .ctaBtn {
-  background: #0069db;
+  background: var(--blue);
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
   padding: 0.55rem 1.4rem;
-  border-radius: 0.5rem;
+  border-radius: 999px;
   transition:
     background 180ms ease,
     transform 150ms ease,
@@ -60,7 +64,7 @@
 }
 
 .ctaBtn:hover {
-  background: #0059bb;
+  background: var(--blue-deep);
 }
 
 .hamburger {
@@ -70,7 +74,8 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 14px 10px;
+  margin-right: -10px;
 }
 
 .bar {
@@ -94,7 +99,7 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 940px) {
   .hamburger {
     display: flex;
   }
@@ -109,7 +114,7 @@
     right: 0;
     flex-direction: column;
     gap: 0;
-    background: rgba(10, 16, 32, 0.97);
+    background: var(--navy);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     padding: 1rem 0;
@@ -130,12 +135,17 @@
     pointer-events: all;
   }
 
+  .menuOnly {
+    display: block;
+  }
+
   .links li {
-    padding: 0.85rem 2.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .links a {
-    font-size: 0.9rem;
+    display: block;
+    padding: 0.85rem var(--gutter);
+    font-size: 1.05rem;
   }
 }

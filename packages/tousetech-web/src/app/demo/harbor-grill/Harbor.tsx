@@ -1,5 +1,13 @@
 'use client';
 
+// Photos are from Unsplash, downloaded December 17, 2026 and free for commercial
+// use under https://unsplash.com/license
+//   harbor-hero.webp: Mathew Schwartz, https://unsplash.com/photos/GjzJFMnJZYg
+//   harbor-salmon.webp: Orkun Orcan, https://unsplash.com/photos/xEr4D8ADUNU
+//   harbor-fish.webp: Davey Gravy, https://unsplash.com/photos/YpQGo0QTshE
+//   harbor-shrimp.webp: Farhad Ibrahimzade, https://unsplash.com/photos/HNmcgpzPHag
+//   harbor-table.webp: CJ Toscano, https://unsplash.com/photos/bWccSy5Ivcc
+
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import s from './harbor.module.css';
@@ -12,11 +20,12 @@ const menu: Record<string, [string, string, string][]> = {
       'Half pound, chilled, lemon and cocktail sauce',
       '16',
     ],
+    ['Garlic herb shrimp', 'Served in the skillet with lemon and basil', '15'],
     ['Grilled sourdough', 'Seaweed butter, sea salt', '7'],
     ['Little gem salad', 'Radish, herbs, buttermilk dressing', '11'],
   ],
   Mains: [
-    ['Grilled salmon', 'Charred lime, sesame greens', '32'],
+    ['Grilled salmon', 'Lemon butter, mash, seasonal vegetables', '32'],
     ['Fish and chips', 'Beer-battered cod, hand-cut fries, tartar sauce', '20'],
     ['Lobster roll', 'Cold Maine lobster, toasted brioche, drawn butter', '30'],
     ['Harbor burger', 'Two patties, cheddar, pickles, fries', '18'],
@@ -79,7 +88,7 @@ export default function Harbor() {
         <div className={s.heroPic}>
           <Image
             src="/demos/harbor-hero.webp"
-            alt="Tables on a covered deck beside the water at sunset"
+            alt="Tables on a wooden deck beside the beach"
             fill
             priority
             sizes="100vw"
@@ -129,7 +138,7 @@ export default function Harbor() {
           <div>
             <Image
               src="/demos/harbor-salmon.webp"
-              alt="Grilled salmon with greens"
+              alt="Grilled salmon with vegetables and lemon"
               fill
               sizes="(max-width: 860px) 100vw, 45vw"
               className={s.cover}
@@ -138,7 +147,7 @@ export default function Harbor() {
           <div>
             <Image
               src="/demos/harbor-fish.webp"
-              alt="Battered fish with fries"
+              alt="Basket of battered fish with fries"
               fill
               sizes="(max-width: 860px) 50vw, 22vw"
               className={s.cover}
@@ -147,7 +156,7 @@ export default function Harbor() {
           <div>
             <Image
               src="/demos/harbor-shrimp.webp"
-              alt="Bowl of shrimp"
+              alt="Skillet of shrimp with herbs"
               fill
               sizes="(max-width: 860px) 50vw, 22vw"
               className={s.cover}
@@ -247,7 +256,7 @@ export default function Harbor() {
         <div className={s.visitPic}>
           <Image
             src="/demos/harbor-table.webp"
-            alt="Plates and wine glasses on a dinner table"
+            alt="Wine glasses and napkins set on a long table"
             fill
             sizes="(max-width: 860px) 100vw, 55vw"
             className={s.cover}

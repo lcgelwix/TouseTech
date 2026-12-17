@@ -3,11 +3,11 @@ import nodemailer from 'nodemailer';
 import { escapeHtml } from '../../../lib/escape-html';
 
 export async function POST(req: NextRequest) {
-  const { name, business, email, phone, message } = await req.json();
+  const { business, website, instagram, goal, email } = await req.json();
 
-  if (!name || !email) {
+  if (!business || !goal || !email) {
     return NextResponse.json(
-      { error: 'Name and email are required.' },
+      { error: 'Business name, goal and email are required.' },
       { status: 400 },
     );
   }
@@ -26,16 +26,16 @@ export async function POST(req: NextRequest) {
     from: `"TouseTech" <${process.env.SMTP_USER}>`,
     to: process.env.CONTACT_TO_EMAIL,
     replyTo: email,
-    subject: `[TouseTech] Free Consultation Request — ${name}${business ? ` (${business})` : ''}`,
+    subject: `[TouseTech] Free ad audit request: ${business}`,
     html: `
-      <h2>New Free Consultation Request</h2>
-      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Business:</strong> ${escapeHtml(business || 'Not provided')}</p>
+      <h2>New free ad audit request</h2>
+      <p><strong>Business:</strong> ${escapeHtml(business)}</p>
+      <p><strong>Website:</strong> ${escapeHtml(website || 'Not provided')}</p>
+      <p><strong>Instagram:</strong> ${escapeHtml(instagram || 'Not provided')}</p>
       <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-      <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
       <hr />
-      <p><strong>Message:</strong></p>
-      <p>${message ? escapeHtml(message).replace(/\n/g, '<br />') : 'No message provided.'}</p>
+      <p><strong>What they want more of:</strong></p>
+      <p>${escapeHtml(goal).replace(/\n/g, '<br />')}</p>
     `,
   });
 

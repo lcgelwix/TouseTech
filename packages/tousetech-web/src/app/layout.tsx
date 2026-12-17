@@ -10,9 +10,14 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: 'TouseTech — Modern Websites. Real Results.',
+  metadataBase: new URL('https://tousetech.com'),
+  title: {
+    default:
+      'TouseTech | AI-powered ads for local businesses in Wilmington, NC',
+    template: '%s | TouseTech',
+  },
   description:
-    'We create modern, high-performing websites that help businesses grow online and stand out from competitors.',
+    'TouseTech makes and runs Facebook and Instagram ads for med spas, home services and dental clinics in Wilmington, NC.',
 };
 
 export default function RootLayout({
@@ -21,7 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${archivo.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${archivo.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

@@ -1,5 +1,14 @@
 'use client';
 
+// Photos are from Unsplash, downloaded December 17, 2026 and free for commercial
+// use under https://unsplash.com/license. Some are cropped or retouched to
+// remove product logos.
+//   apex-hero.webp: Victor Freitas, https://unsplash.com/photos/vqDAUejnwKw
+//   apex-strength.webp: Sven Mieke, https://unsplash.com/photos/jO6vBWX9h9Y
+//   apex-conditioning.webp: Redd Francisco, https://unsplash.com/photos/akytYnQ5_3I
+//   apex-mobility.webp: Vitaly Gariev, https://unsplash.com/photos/DmNj1ZyXzqQ
+//   apex-floor.webp: Palak Pitroda, https://unsplash.com/photos/8MCy6GeU490
+
 import { useState } from 'react';
 import Image from 'next/image';
 import s from './apex.module.css';
@@ -272,7 +281,7 @@ export default function Apex() {
         <div className={s.trialPic}>
           <Image
             src="/demos/apex-floor.webp"
-            alt="Dumbbell racks on the gym floor"
+            alt="Long rack of dumbbells along the gym floor"
             fill
             sizes="(max-width: 800px) 100vw, 50vw"
             className={s.cover}

@@ -1,3 +1,16 @@
+/* Three colors: navy, white and the logo's blue. The rest are mixes of them. */
+:root {
+  --navy: #0a1020;
+  --white: #ffffff;
+  --blue: #0070e8;
+  --blue-deep: color-mix(in srgb, var(--blue) 82%, var(--navy));
+  --on-navy: color-mix(in srgb, var(--white) 74%, var(--navy));
+  --on-white: color-mix(in srgb, var(--navy) 74%, var(--white));
+  --line-navy: color-mix(in srgb, var(--white) 18%, var(--navy));
+  --line-white: color-mix(in srgb, var(--navy) 14%, var(--white));
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -7,7 +20,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: #0a1020;
+  background: var(--navy);
   font-family:
     var(--font-inter),
     ui-sans-serif,
@@ -32,18 +45,34 @@ body {
   border-style: solid;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
 :focus-visible {
-  outline: 3px solid #4da3ff;
-  outline-offset: 3px;
+  /* White then blue, so it shows on every background. */
+  outline: 3px solid var(--white);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--blue);
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
   }
 }

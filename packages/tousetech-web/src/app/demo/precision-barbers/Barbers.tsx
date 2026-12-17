@@ -1,5 +1,14 @@
 'use client';
 
+// Photos are from Unsplash, downloaded December 17, 2026 and free for commercial
+// use under https://unsplash.com/license. Some are cropped or retouched to
+// remove product logos.
+//   barber-hero.webp: František Čaník, https://unsplash.com/photos/tX5JNBNSJic
+//   barber-cut.webp: Hai Phung, https://unsplash.com/photos/m4Pd_e-4zKs
+//   barber-chair.webp: Andreas Andreas Conrad, https://unsplash.com/photos/_U5Tf53-WoI
+//   barber-dry.webp: delfina pan, https://unsplash.com/photos/8esvJeVUdes
+//   barber-tools.webp: Arthur Humeau, https://unsplash.com/photos/pu20JkUx--A
+
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import s from './barbers.module.css';
@@ -113,7 +122,7 @@ export default function Barbers() {
         <div className={s.side}>
           <Image
             src="/demos/barber-cut.webp"
-            alt="Barber trimming a client's hair"
+            alt="Barber using clippers on the back of a client's hair"
             fill
             sizes="(max-width: 860px) 100vw, 40vw"
             className={s.cover}
@@ -275,7 +284,7 @@ export default function Barbers() {
         <div>
           <Image
             src="/demos/barber-chair.webp"
-            alt="Vintage leather barber chair"
+            alt="Vintage red and white barber chair"
             fill
             sizes="(max-width: 860px) 50vw, 30vw"
             className={s.cover}
@@ -293,7 +302,7 @@ export default function Barbers() {
         <div>
           <Image
             src="/demos/barber-tools.webp"
-            alt="Clippers, scissors and combs laid out"
+            alt="Scissors and combs laid out on a towel"
             fill
             sizes="(max-width: 860px) 50vw, 30vw"
             className={s.cover}
