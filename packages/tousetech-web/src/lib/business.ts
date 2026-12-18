@@ -9,7 +9,7 @@ export const business = {
   email: 'hello.tousetech@gmail.com',
   // Your photo for the About section, e.g. '/photos/liam.webp'. Until it is
   // set, the section shows a placeholder.
-  founderPhoto: null as string | null,
+  founderPhoto: '/photos/liam.webp' as string | null,
   // Not shown on the site right now. Kept here for when you want it back.
   phone: '(734) 635-7055',
 };
