@@ -32,8 +32,8 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <Link href="/free-audit" className={styles.ctaBtn}>
-          Free ad audit
+        <Link href="/free-consult" className={styles.ctaBtn}>
+          Free consult
         </Link>
         <button
           type="button"
@@ -79,8 +79,8 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <Link href="/free-audit" className={styles.menuCta} onClick={close}>
-          Book a free ad audit
+        <Link href="/free-consult" className={styles.menuCta} onClick={close}>
+          Book a free consult
         </Link>
       </dialog>
     </>

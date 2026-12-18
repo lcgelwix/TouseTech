@@ -21,6 +21,6 @@ export const faqs = [
   },
   {
     q: 'Where do you work?',
-    a: "We work with local businesses anywhere in the US. Book an audit and we'll tell you if we're a good fit.",
+    a: "We work with local businesses anywhere in the US. Book a free consult and we'll tell you if we're a good fit.",
   },
 ];

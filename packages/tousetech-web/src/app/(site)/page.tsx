@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import About from '../../components/About';
 import AdMockup from '../../components/AdMockup';
-import AuditButton from '../../components/AuditButton';
-import AuditCta from '../../components/AuditCta';
+import ConsultButton from '../../components/ConsultButton';
+import ConsultCta from '../../components/ConsultCta';
 import FeedPhone from '../../components/FeedPhone';
 import Photo from '../../components/Photo';
 import Results from '../../components/Results';
@@ -23,7 +23,7 @@ export default function Home() {
               TouseTech makes and runs Facebook and Instagram ads for med spas
               and home services.
             </p>
-            <AuditButton />
+            <ConsultButton />
           </div>
           <FeedPhone ads={allAds} />
         </div>
@@ -114,7 +114,7 @@ export default function Home() {
       </section>
 
       <About />
-      <AuditCta />
+      <ConsultCta />
     </>
   );
 }

@@ -19,7 +19,7 @@ export default function Terms() {
 
       <h2>Our services</h2>
       <p>
-        Asking for a free audit does not commit you to anything. If you hire us,
+        Booking a free consult does not commit you to anything. If you hire us,
         we will both sign a separate agreement covering the work, price and ad
         budget. If that agreement and this page differ, the agreement applies.
       </p>

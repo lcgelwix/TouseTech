@@ -20,8 +20,9 @@ export default function Privacy() {
       <h2>What you send us</h2>
       <ul>
         <li>
-          <b>Free audit form:</b> your business name, your email, what you want
-          more of and, if you choose to add them, your website and Instagram.
+          <b>Free consult form:</b> your business name, your email, what you
+          want more of and, if you choose to add them, your website and
+          Instagram.
         </li>
         <li>
           <b>Contact form:</b> your name, your email and your question.
@@ -38,8 +39,8 @@ export default function Privacy() {
 
       <h2>How we use it</h2>
       <p>
-        We use it to prepare your audit, reply to you and, if you hire us, do
-        the work. We may use AI tools to help with that. We do not sell your
+        We use it to prepare for your consult, reply to you and, if you hire us,
+        do the work. We may use AI tools to help with that. We do not sell your
         information or add you to a mailing list without asking.
       </p>
 

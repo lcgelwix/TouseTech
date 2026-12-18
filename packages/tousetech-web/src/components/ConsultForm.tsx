@@ -5,14 +5,17 @@ import { business } from '../lib/business';
 import styles from '../app/(site)/site.module.css';
 import { useFormPost } from './useFormPost';
 
-export default function AuditForm() {
-  const { status, onSubmit } = useFormPost('/api/audit');
+export default function ConsultForm() {
+  const { status, onSubmit } = useFormPost('/api/consult');
 
   if (status === 'success') {
     return (
       <div className={styles.form} role="status">
         <h2>We got your request</h2>
-        <p>We&apos;ll look at your business and reply within 24 hours.</p>
+        <p>
+          We&apos;ll email you within 24 hours to set up your free 15-minute
+          consult.
+        </p>
       </div>
     );
   }
@@ -84,10 +87,10 @@ export default function AuditForm() {
         className={styles.btn}
         disabled={status === 'sending'}
       >
-        {status === 'sending' ? 'Sending...' : 'Book my free audit'}
+        {status === 'sending' ? 'Sending...' : 'Book my free consult'}
       </button>
       <p className={styles.fine}>
-        We only use this to prepare your audit and reply. Read our{' '}
+        We only use this to prepare for your consult and reply. Read our{' '}
         <Link href="/privacy">privacy policy</Link>.
       </p>
     </form>

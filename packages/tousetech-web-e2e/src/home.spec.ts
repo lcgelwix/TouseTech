@@ -44,7 +44,7 @@ test('pages load without overflowing a phone screen', async ({ page }) => {
     '/home-services',
     '/how-it-works',
     '/sample-ads',
-    '/free-audit',
+    '/free-consult',
     '/contact',
     '/sample-websites',
     '/privacy',
@@ -60,12 +60,30 @@ test('pages load without overflowing a phone screen', async ({ page }) => {
   }
 });
 
+test('old audit page sends visitors to the consult page', async ({ page }) => {
+  await page.goto('/free-audit');
+  await expect(page).toHaveURL(/\/free-consult$/);
+  await expect(page.locator('h1')).toHaveText('Book a free consult');
+  await expect(
+    page.getByText(
+      "15 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
+    ),
+  ).toBeVisible();
+});
+
+test('no page mentions an audit', async ({ page }) => {
+  for (const path of ['/', '/med-spas', '/how-it-works', '/free-consult']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText(/audit/i);
+  }
+});
+
 test('old dental page sends visitors home', async ({ page }) => {
   await page.goto('/dental');
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('phone menu covers the page and has the audit button', async ({
+test('phone menu covers the page and has the consult button', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -87,7 +105,7 @@ test('phone menu covers the page and has the audit button', async ({
     'How it works',
     'Sample ads',
     'FAQ',
-    'Book a free ad audit',
+    'Book a free consult',
   ]);
   await menu.getByRole('link', { name: 'Sample ads' }).click();
   await expect(page).toHaveURL(/sample-ads/);
@@ -112,19 +130,19 @@ test('sample websites are still reachable', async ({ page }) => {
 });
 
 // Both form tests answer the request here so no real email is ever sent.
-test('audit form sends what the visitor typed', async ({ page }) => {
+test('consult form sends what the visitor typed', async ({ page }) => {
   let sent: unknown;
-  await page.route('**/api/audit', async (route) => {
+  await page.route('**/api/consult', async (route) => {
     sent = route.request().postDataJSON();
     await route.fulfill({ json: { ok: true } });
   });
-  await page.goto('/free-audit', { waitUntil: 'networkidle' });
+  await page.goto('/free-consult', { waitUntil: 'networkidle' });
   await page.getByLabel('Business name').fill('Test Spa');
   await page.getByLabel('Website').fill('example.com');
   await page.getByLabel('Instagram').fill('@testspa');
   await page.getByLabel('What do you want more of?').fill('Consults');
   await page.getByLabel('Email').fill('test@example.com');
-  await page.getByRole('button', { name: 'Book my free audit' }).click();
+  await page.getByRole('button', { name: 'Book my free consult' }).click();
   await expect(page.getByText('We got your request')).toBeVisible();
   expect(sent).toEqual({
     business: 'Test Spa',
@@ -154,7 +172,7 @@ test('every page passes an accessibility scan', async ({ page }) => {
     '/home-services',
     '/how-it-works',
     '/sample-ads',
-    '/free-audit',
+    '/free-consult',
     '/contact',
     '/sample-websites',
     '/privacy',

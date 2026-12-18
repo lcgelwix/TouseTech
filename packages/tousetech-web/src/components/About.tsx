@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { business } from '../lib/business';
-import AuditButton from './AuditButton';
+import ConsultButton from './ConsultButton';
 import styles from '../app/(site)/site.module.css';
 
 /** Founder section. Shows a placeholder until business.founderPhoto is set. */
@@ -31,7 +31,7 @@ export default function About() {
             businesses get booked. You work directly with me, not an account
             manager.
           </p>
-          <AuditButton />
+          <ConsultButton />
         </div>
       </div>
     </section>

@@ -120,6 +120,18 @@
 .form .btn {
   margin-top: 0;
 }
+.ctaGroup {
+  margin-top: 2.25rem;
+}
+.ctaGroup .btn {
+  margin-top: 0;
+}
+.ctaGroup .btnNote {
+  margin: 0.9rem 0 0;
+  max-width: 26rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 .textLink {
   display: inline-block;
   margin-top: 2rem;
@@ -246,7 +258,7 @@
 }
 
 /* ── INDUSTRY PAGES ── */
-.photoHead .btn {
+.photoHead .ctaGroup {
   margin-top: 2rem;
 }
 .headPhoto,

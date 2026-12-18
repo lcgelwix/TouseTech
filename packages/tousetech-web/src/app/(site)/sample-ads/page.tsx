@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import AdMockup from '../../../components/AdMockup';
-import AuditCta from '../../../components/AuditCta';
+import ConsultCta from '../../../components/ConsultCta';
 import { homeServiceAds, medSpaAds } from '../../../lib/ads';
 import styles from '../site.module.css';
 
@@ -48,7 +48,7 @@ export default function SampleAds() {
           ))}
         </div>
       </section>
-      <AuditCta />
+      <ConsultCta />
     </>
   );
 }

@@ -1,8 +1,9 @@
 export const steps = [
   {
-    title: 'Audit',
-    short: 'We look at your website, your Instagram and any ads you run now.',
-    long: 'You send us your website, your Instagram and what you want more of. We look at how you show up today and come back with what we would advertise first, and why. It is free, and you can stop there.',
+    title: 'Free consult',
+    short:
+      "15 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
+    long: "15 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
   },
   {
     title: 'AI-made ads',

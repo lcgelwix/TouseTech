@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import AuditCta from '../../../components/AuditCta';
+import ConsultCta from '../../../components/ConsultCta';
 import { faqs } from '../../../lib/faqs';
 import StepsBento from '../../../components/StepsBento';
 import styles from '../site.module.css';
@@ -7,7 +7,7 @@ import styles from '../site.module.css';
 export const metadata: Metadata = {
   title: 'How it works',
   description:
-    'A free audit, AI-made ads you approve, a launch on Facebook and Instagram, and a report every week.',
+    'A free consult, AI-made ads you approve, a launch on Facebook and Instagram, and a report every week.',
 };
 
 export default function HowItWorks() {
@@ -43,7 +43,7 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <AuditCta />
+      <ConsultCta />
     </>
   );
 }

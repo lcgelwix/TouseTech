@@ -26,9 +26,9 @@ export async function POST(req: NextRequest) {
     from: `"TouseTech" <${process.env.SMTP_USER}>`,
     to: process.env.CONTACT_TO_EMAIL,
     replyTo: email,
-    subject: `[TouseTech] Free ad audit request: ${business}`,
+    subject: `[TouseTech] Free consult request: ${business}`,
     html: `
-      <h2>New free ad audit request</h2>
+      <h2>New free consult request</h2>
       <p><strong>Business:</strong> ${escapeHtml(business)}</p>
       <p><strong>Website:</strong> ${escapeHtml(website || 'Not provided')}</p>
       <p><strong>Instagram:</strong> ${escapeHtml(instagram || 'Not provided')}</p>

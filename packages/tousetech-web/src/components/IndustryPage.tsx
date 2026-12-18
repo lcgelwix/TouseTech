@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { Industry } from '../lib/industries';
 import AdMockup from './AdMockup';
-import AuditButton from './AuditButton';
-import AuditCta from './AuditCta';
+import ConsultButton from './ConsultButton';
+import ConsultCta from './ConsultCta';
 import Photo from './Photo';
 import styles from '../app/(site)/site.module.css';
 
@@ -14,7 +14,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           <div>
             <h1>{industry.headline}</h1>
             <p className={styles.lead}>{industry.lead}</p>
-            <AuditButton />
+            <ConsultButton />
           </div>
           <div className={styles.headPhoto}>
             <Photo
@@ -85,7 +85,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
         </div>
       </section>
 
-      <AuditCta />
+      <ConsultCta />
     </>
   );
 }

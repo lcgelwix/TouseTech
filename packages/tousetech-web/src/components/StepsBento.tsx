@@ -12,7 +12,7 @@ const versions = [
 ];
 
 const visuals = [
-  <div key="audit" className={styles.photo}>
+  <div key="consult" className={styles.photo}>
     <Photo name="desk" sizes="(max-width: 800px) 92vw, 480px" />
   </div>,
   <div key="ads" className={styles.versions} aria-hidden="true">
