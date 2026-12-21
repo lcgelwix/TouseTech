@@ -170,15 +170,44 @@ test('every consult button opens the booking calendar', async ({ page }) => {
     expect(href).toBe(calendly);
   }
   await page.goto('/free-consult');
-  await expect(page.getByRole('link', { name: 'Pick a time' })).toHaveAttribute(
-    'href',
-    calendly,
-  );
+  // The calendar is embedded at the top, with a plain link if it won't load.
+  await expect(
+    page.getByTitle('Pick a time for your free consult'),
+  ).toHaveAttribute('src', new RegExp(`^${calendly}\\?`));
+  await expect(
+    page.getByRole('link', { name: 'Open it in a new page' }),
+  ).toHaveAttribute('href', calendly);
   // The form stays as a backup below the calendar link.
   await expect(
     page.getByRole('heading', { name: 'Prefer email?' }),
   ).toBeVisible();
   await expect(page.getByLabel('Business name')).toBeVisible();
+});
+
+test('the hero phone and the sample section show different ads', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const brands = (sel: string) =>
+    page
+      .locator(`${sel} article [class*="overlay"]`)
+      .evaluateAll((els) => els.map((el) => el.textContent));
+  const hero = new Set(await brands('[aria-label^="Phone scrolling"]'));
+  const samples = await brands('[aria-label="Sample ads"]');
+  expect(hero.size).toBeGreaterThan(1);
+  expect(samples.length).toBeGreaterThan(1);
+  expect(samples.filter((src) => hero.has(src))).toEqual([]);
+});
+
+test('ad buttons go to the consult page', async ({ page }) => {
+  for (const path of ['/', '/med-spas', '/home-services', '/sample-ads']) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator('article[aria-label^="Sample ad"] a')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    expect(hrefs.length, path).toBeGreaterThan(0);
+    expect(new Set(hrefs), path).toEqual(new Set(['/free-consult']));
+  }
 });
 
 test('sample websites are still reachable', async ({ page }) => {
@@ -253,7 +282,9 @@ test('hero animation can be paused and is off for reduced motion', async ({
   await page.goto('/', { waitUntil: 'networkidle' });
   const states = () =>
     page
-      .getByRole('img', { name: 'Phone scrolling through sample ad concepts' })
+      .getByRole('group', {
+        name: 'Phone scrolling through sample ad concepts',
+      })
       .evaluate((el) =>
         el.getAnimations({ subtree: true }).map((a) => a.playState),
       );

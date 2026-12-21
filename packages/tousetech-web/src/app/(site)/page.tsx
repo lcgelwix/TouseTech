@@ -9,7 +9,7 @@ import Photo from '../../components/Photo';
 import Results from '../../components/Results';
 import StepsBento from '../../components/StepsBento';
 import WhyUs from '../../components/WhyUs';
-import { allAds, homeServiceAds, medSpaAds } from '../../lib/ads';
+import { heroAds, homeServiceAds, medSpaAds } from '../../lib/ads';
 import { homeFaqs } from '../../lib/faqs';
 import { industries } from '../../lib/industries';
 import styles from './site.module.css';
@@ -27,7 +27,7 @@ export default function Home() {
             </p>
             <ConsultButton />
           </div>
-          <FeedPhone ads={allAds} />
+          <FeedPhone ads={heroAds} />
         </div>
       </section>
 

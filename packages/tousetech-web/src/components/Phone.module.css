@@ -181,6 +181,15 @@
   font-weight: 600;
   color: #fff;
   background: #0a1020;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.post .cta:hover {
+  background: #1b2440;
+}
+.post .cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .cta svg {
   width: 4.5cqi;
