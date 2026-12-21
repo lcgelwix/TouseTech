@@ -25,7 +25,7 @@ export default function ExampleReport() {
       </dl>
       <div className={styles.top}>
         <span className={styles.thumb}>
-          <Photo name="beach" sizes="56px" decorative />
+          <Photo name="beach" sizes="56px" />
         </span>
         <p>
           <small>Top ad</small>

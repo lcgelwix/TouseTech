@@ -451,6 +451,12 @@
 .faqs details p {
   padding: 0 2rem 1.5rem 0;
 }
+.light .faqs details {
+  border-bottom-color: var(--line-white);
+}
+.light .faqs summary::after {
+  color: var(--accent-ink);
+}
 
 /* ── CLOSING CALL TO ACTION ── */
 .closing {
@@ -577,6 +583,10 @@
   .results {
     grid-template-columns: repeat(3, 1fr);
   }
+  /* An odd card out fills the last row. */
+  .why li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 619px) {
   .btn {
@@ -628,8 +638,16 @@
   .offers {
     grid-template-columns: repeat(4, 1fr);
   }
+  /* Five cards: three on top, two wider ones below. */
   .why {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .why li {
+    grid-column: span 2;
+  }
+  .why li:nth-child(n + 4),
+  .why li:last-child:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 /* The hero fills the first screen, with the phone as tall as fits. */

@@ -122,6 +122,43 @@ test('the phone number is not shown anywhere', async ({ page }) => {
   }
 });
 
+test('home page answers the main questions and shows account ownership', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const faq = page.locator('#faq');
+  await expect(faq.locator('summary')).toHaveText([
+    'What does it cost?',
+    'Who pays the ad budget?',
+    'Do I approve every ad?',
+    'Can I cancel anytime?',
+  ]);
+  await expect(
+    page.getByRole('heading', { name: 'You own your ad account' }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Before TouseTech I managed sales teams'),
+  ).toBeVisible();
+  await expect(page.locator('footer a[href="/sample-websites"]')).toHaveCount(
+    0,
+  );
+});
+
+test('every image either describes itself or is marked decorative', async ({
+  page,
+}) => {
+  for (const path of [
+    '/',
+    '/med-spas',
+    '/home-services',
+    '/how-it-works',
+    '/sample-ads',
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('img:not([alt])'), path).toHaveCount(0);
+  }
+});
+
 test('sample websites are still reachable', async ({ page }) => {
   await page.goto('/sample-websites');
   for (const slug of ['apex-fitness', 'harbor-grill', 'precision-barbers']) {

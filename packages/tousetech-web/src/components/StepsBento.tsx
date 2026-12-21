@@ -15,10 +15,15 @@ const visuals = [
   <div key="consult" className={styles.photo}>
     <Photo name="desk" sizes="(max-width: 800px) 92vw, 480px" />
   </div>,
-  <div key="ads" className={styles.versions} aria-hidden="true">
+  <div
+    key="ads"
+    className={styles.versions}
+    role="group"
+    aria-label="Sample ad versions"
+  >
     {versions.map((ad) => (
       <div key={ad.id}>
-        <Photo name={ad.photo} sizes="200px" decorative />
+        <Photo name={ad.photo} sizes="200px" />
         <span>{ad.headline}</span>
       </div>
     ))}
