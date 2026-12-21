@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
+import { business } from '../lib/business';
 import { navLinks } from '../lib/nav';
 import styles from './Navbar.module.css';
 
@@ -32,9 +33,9 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <Link href="/free-consult" className={styles.ctaBtn}>
+        <a href={business.bookingUrl} className={styles.ctaBtn}>
           Free consult
-        </Link>
+        </a>
         <button
           type="button"
           className={styles.menuBtn}
@@ -79,9 +80,9 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <Link href="/free-consult" className={styles.menuCta} onClick={close}>
+        <a href={business.bookingUrl} className={styles.menuCta}>
           Book a free consult
-        </Link>
+        </a>
       </dialog>
     </>
   );

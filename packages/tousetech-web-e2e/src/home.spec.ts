@@ -66,7 +66,7 @@ test('old audit page sends visitors to the consult page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Book a free consult');
   await expect(
     page.getByText(
-      "15 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
+      "30 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
     ),
   ).toBeVisible();
 });
@@ -157,6 +157,28 @@ test('every image either describes itself or is marked decorative', async ({
     await page.goto(path);
     await expect(page.locator('img:not([alt])'), path).toHaveCount(0);
   }
+});
+
+test('every consult button opens the booking calendar', async ({ page }) => {
+  const calendly = 'https://calendly.com/hello-tousetech/30min';
+  await page.goto('/');
+  const buttons = page.getByRole('link', { name: /free consult/i });
+  expect(await buttons.count()).toBeGreaterThan(2);
+  for (const href of await buttons.evaluateAll((els) =>
+    els.map((el) => el.getAttribute('href')),
+  )) {
+    expect(href).toBe(calendly);
+  }
+  await page.goto('/free-consult');
+  await expect(page.getByRole('link', { name: 'Pick a time' })).toHaveAttribute(
+    'href',
+    calendly,
+  );
+  // The form stays as a backup below the calendar link.
+  await expect(
+    page.getByRole('heading', { name: 'Prefer email?' }),
+  ).toBeVisible();
+  await expect(page.getByLabel('Business name')).toBeVisible();
 });
 
 test('sample websites are still reachable', async ({ page }) => {

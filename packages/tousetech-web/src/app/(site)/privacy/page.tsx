@@ -25,6 +25,11 @@ export default function Privacy() {
           Instagram.
         </li>
         <li>
+          <b>Booking a call:</b> if you pick a time on our calendar, Calendly
+          collects your name, your email and anything you add, and shares them
+          with us. Calendly&apos;s own privacy policy also applies.
+        </li>
+        <li>
           <b>Contact form:</b> your name, your email and your question.
         </li>
         <li>

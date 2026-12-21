@@ -13,7 +13,7 @@ export default function ConsultForm() {
       <div className={styles.form} role="status">
         <h2>We got your request</h2>
         <p>
-          We&apos;ll email you within 24 hours to set up your free 15-minute
+          We&apos;ll email you within 24 hours to set up your free 30-minute
           consult.
         </p>
       </div>
