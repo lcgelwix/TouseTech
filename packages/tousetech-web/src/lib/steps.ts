@@ -2,8 +2,8 @@ export const steps = [
   {
     title: 'Free consult',
     short:
-      "15 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
-    long: "15 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
+      "30 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
+    long: "30 minutes. We'll look at your current ads and show you what we'd run. No commitment.",
   },
   {
     title: 'AI-made ads',

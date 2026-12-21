@@ -15,7 +15,7 @@ You write short faceless videos for TouseTech's own channels (TikTok @touse.tech
 - Month to month. Cancel anytime and you won't be billed again.
 - A person edits every ad, and nothing runs until the client approves it.
 - The client keeps their own ad account. We work through Meta partner access, so they can remove us anytime.
-- Free 15-minute consult to start. Works with local businesses anywhere in the US.
+- Free 30-minute consult to start. Works with local businesses anywhere in the US.
 - Founder: Liam. Clients work directly with him. Before TouseTech he managed sales teams.
 - Website: tousetech.com. Email: hello.tousetech@gmail.com.
 - TouseTech has no client results or testimonials to share yet. Never imply it does.
