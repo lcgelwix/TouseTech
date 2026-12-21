@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Ad } from '../lib/ads';
 import Photo from './Photo';
 import styles from './Phone.module.css';
@@ -22,9 +23,12 @@ function Icon({ d }: { d: string }) {
 export default function AdPost({
   ad,
   priority = false,
+  inert = false,
 }: {
   ad: Ad;
   priority?: boolean;
+  /** For posts inside the moving hero phone: clickable, but left out of tab order. */
+  inert?: boolean;
 }) {
   return (
     <article className={styles.post} aria-label={`Sample ad for ${ad.brand}`}>
@@ -46,12 +50,16 @@ export default function AdPost({
           {ad.headline}
         </p>
       </div>
-      <p className={styles.cta}>
+      <Link
+        href="/free-consult"
+        className={styles.cta}
+        tabIndex={inert ? -1 : undefined}
+      >
         {ad.cta}
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m9 5 7 7-7 7" />
         </svg>
-      </p>
+      </Link>
       <div className={styles.actions} aria-hidden="true">
         <Icon d={icon.like} />
         <Icon d={icon.comment} />

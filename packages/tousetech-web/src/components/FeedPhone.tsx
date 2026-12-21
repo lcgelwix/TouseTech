@@ -83,12 +83,12 @@ export default function FeedPhone({ ads }: { ads: Ad[] }) {
   return (
     <div className={styles.wrap}>
       <div className={styles.glow} aria-hidden="true" />
-      <div role="img" aria-label="Phone scrolling through sample ad concepts">
+      <div role="group" aria-label="Phone scrolling through sample ad concepts">
         <Phone>
           <div ref={track} className={styles.track} aria-hidden="true">
             {loop.map((ad, i) => (
               <div key={i} className={styles.slot}>
-                <AdPost ad={ad} priority={i === 0} />
+                <AdPost ad={ad} priority={i === 0} inert />
               </div>
             ))}
           </div>

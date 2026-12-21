@@ -19,27 +19,16 @@ export default function FreeConsult() {
             30 minutes. We&apos;ll look at your current ads and show you what
             we&apos;d run. No commitment.
           </p>
-          <div className={styles.ctaGroup}>
-            <a href={business.bookingUrl} className={styles.btn}>
-              Pick a time
-              <svg
-                viewBox="0 0 20 20"
-                width="18"
-                height="18"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 10h13M11 5l5 5-5 5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              </svg>
-            </a>
-            <p className={styles.btnNote}>
-              Opens our calendar. Pick any open time that works for you.
-            </p>
-          </div>
+          <iframe
+            className={styles.calendly}
+            src={`${business.bookingUrl}?hide_gdpr_banner=1&embed_type=Inline&embed_domain=tousetech.com`}
+            title="Pick a time for your free consult"
+          />
+          <p className={styles.btnNote}>
+            Calendar not loading?{' '}
+            <a href={business.bookingUrl}>Open it in a new page</a> or{' '}
+            <a href="#request">send us a request</a>.
+          </p>
         </div>
       </section>
 

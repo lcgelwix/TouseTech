@@ -121,3 +121,10 @@ export const homeServiceAds: Ad[] = [
 
 /** Alternates the two industries so the hero feed shows both evenly. */
 export const allAds = medSpaAds.flatMap((ad, i) => [ad, homeServiceAds[i]]);
+
+/** The hero phone shows the ads the home page's sample section doesn't (it shows the first 3 of each). */
+export const heroAds = allAds.filter(
+  (ad) =>
+    !medSpaAds.slice(0, 3).includes(ad) &&
+    !homeServiceAds.slice(0, 3).includes(ad),
+);
