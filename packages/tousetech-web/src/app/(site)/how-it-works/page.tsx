@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ConsultCta from '../../../components/ConsultCta';
+import FaqList from '../../../components/FaqList';
 import { faqs } from '../../../lib/faqs';
 import StepsBento from '../../../components/StepsBento';
 import styles from '../site.module.css';
@@ -32,14 +33,7 @@ export default function HowItWorks() {
       <section id="faq" className={styles.section}>
         <div className={`${styles.container} ${styles.split}`}>
           <h2 data-reveal>Common questions</h2>
-          <div className={styles.faqs}>
-            {faqs.map((f) => (
-              <details key={f.q} name="faq">
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={faqs} />
         </div>
       </section>
 

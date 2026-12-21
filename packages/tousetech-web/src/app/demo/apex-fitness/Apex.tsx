@@ -87,16 +87,19 @@ const classes = [
   {
     name: 'Strength',
     img: 'strength',
+    alt: 'Lifter gripping a barbell across her back before a squat',
     text: 'Squat, press and pull with a coach checking every rep.',
   },
   {
     name: 'Conditioning',
     img: 'conditioning',
+    alt: 'Battle ropes stretched across the gym floor',
     text: 'Short, hard intervals that build your engine.',
   },
   {
     name: 'Mobility',
     img: 'mobility',
+    alt: 'Group doing side stretches on yoga mats',
     text: 'Move better, recover faster, keep lifting for years.',
   },
 ];
@@ -170,7 +173,7 @@ export default function Apex() {
             >
               <Image
                 src={`/demos/apex-${c.img}.webp`}
-                alt=""
+                alt={c.alt}
                 fill
                 sizes="(max-width: 800px) 100vw, 33vw"
                 className={s.cover}

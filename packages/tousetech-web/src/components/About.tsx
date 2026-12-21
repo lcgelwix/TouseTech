@@ -12,7 +12,7 @@ export default function About() {
           {business.founderPhoto ? (
             <Image
               src={business.founderPhoto}
-              alt={`${business.founder}, founder of TouseTech`}
+              alt={`Headshot of ${business.founder}, founder of TouseTech, in a dark suit and tie`}
               fill
               sizes="(max-width: 800px) 92vw, 420px"
               style={{ objectFit: 'cover' }}
@@ -30,6 +30,10 @@ export default function About() {
             I&apos;m {business.founder}. I build AI-powered ads that help local
             businesses get booked. You work directly with me, not an account
             manager.
+          </p>
+          <p className={styles.aboutText} data-reveal>
+            Before TouseTech I managed sales teams, so I know what it takes to
+            turn a lead into a booked customer.
           </p>
           <ConsultButton />
         </div>

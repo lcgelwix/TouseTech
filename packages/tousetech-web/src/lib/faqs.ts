@@ -1,3 +1,4 @@
+// `home: true` also shows the question on the home page, in this order.
 export const faqs = [
   {
     q: 'What does the AI actually do?',
@@ -6,10 +7,22 @@ export const faqs = [
   {
     q: 'What does it cost?',
     a: 'Plans start at $500 a month. The budget you spend on Facebook and Instagram is separate, and we agree on it before launch.',
+    home: true,
   },
   {
-    q: 'Can I cancel?',
+    q: 'Who pays the ad budget?',
+    a: 'You do. The budget you spend on Facebook and Instagram is separate from our fee, and we agree on it before anything goes live.',
+    home: true,
+  },
+  {
+    q: 'Do I approve every ad?',
+    a: 'Yes. A person edits every ad, and nothing runs until you approve it.',
+    home: true,
+  },
+  {
+    q: 'Can I cancel anytime?',
     a: 'Yes. Plans run month to month. Cancel any time and you will not be billed again. The full policy is linked at the bottom of this page.',
+    home: true,
   },
   {
     q: 'How many customers will I get?',
@@ -24,3 +37,5 @@ export const faqs = [
     a: "We work with local businesses anywhere in the US. Book a free consult and we'll tell you if we're a good fit.",
   },
 ];
+
+export const homeFaqs = faqs.filter((f) => f.home);

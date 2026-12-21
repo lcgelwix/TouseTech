@@ -47,7 +47,6 @@ export default function Footer() {
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/refunds">Refunds and cancellation</Link>
-          <Link href="/sample-websites">Sample websites</Link>
         </nav>
       </div>
     </footer>

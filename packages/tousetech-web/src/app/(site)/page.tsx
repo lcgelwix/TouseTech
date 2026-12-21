@@ -3,12 +3,14 @@ import About from '../../components/About';
 import AdMockup from '../../components/AdMockup';
 import ConsultButton from '../../components/ConsultButton';
 import ConsultCta from '../../components/ConsultCta';
+import FaqList from '../../components/FaqList';
 import FeedPhone from '../../components/FeedPhone';
 import Photo from '../../components/Photo';
 import Results from '../../components/Results';
 import StepsBento from '../../components/StepsBento';
 import WhyUs from '../../components/WhyUs';
 import { allAds, homeServiceAds, medSpaAds } from '../../lib/ads';
+import { homeFaqs } from '../../lib/faqs';
 import { industries } from '../../lib/industries';
 import styles from './site.module.css';
 
@@ -114,6 +116,19 @@ export default function Home() {
       </section>
 
       <About />
+
+      <section id="faq" className={`${styles.section} ${styles.light}`}>
+        <div className={`${styles.container} ${styles.split}`}>
+          <h2 data-reveal>Common questions</h2>
+          <div>
+            <FaqList items={homeFaqs} />
+            <Link href="/how-it-works#faq" className={styles.textLink}>
+              See all questions
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <ConsultCta />
     </>
   );

@@ -55,3 +55,6 @@ out
 test-output
 .env.local
 *.env*
+
+# Agent outputs (prospect lists, client reports). Kept local.
+/work

@@ -18,6 +18,10 @@ export default function WhyUs() {
       title: 'More ads, more tests',
       body: 'AI lets us make and test more versions of each ad than we could by hand, so weak ideas get replaced sooner.',
     },
+    {
+      title: 'You own your ad account',
+      body: 'Your ad account stays yours. We work through Meta partner access, so you can remove us anytime.',
+    },
   ];
   return (
     <section className={`${styles.section} ${styles.light}`}>
